@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Big Boss Cement Inc.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: same top bar, centered heading and intro, contact form (names side by side, then email, subject, message), landscape image, footer with contact columns */
+:root{
+  --bg:#f3f2ee;
+  --surface:#e6e4dd;
+  --ink:#1f2326;
+  --muted:#5b6166;
+  --band:#23292d;
+  --band-ink:#eceae4;
+  --accent:#0f7d78;
+  --accent-ink:#ffffff;
+  --line:#cfccc3;
+  --field:#fbfaf7;
+  --font-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#16191b;--surface:#1f2427;--ink:#eceae4;--muted:#a3a8ac;
+    --band:#0e1112;--band-ink:#eceae4;--accent:#3cb8b1;--accent-ink:#0e1112;--line:#2f363a;--field:#1b2023;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.6}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.narrow{max-width:760px;margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.05;margin:0 0 .5em;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(2.8rem,8vw,5rem);text-transform:uppercase}
+h3{font-size:1.15rem;text-transform:uppercase;letter-spacing:.1em}
+p{margin:0 0 1em}
+.eyebrow{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;color:var(--accent);margin-bottom:.75rem;display:block}
+
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px;flex-wrap:wrap;padding-block:.5rem}
+.logo-slot{display:flex;align-items:center;justify-content:center;width:120px;height:70px;border:1.5px  var(--muted);color:var(--muted);font-size:.78rem;text-align:center;line-height:1.2;text-transform:uppercase;letter-spacing:.08em}
+.logo-slot img{height:90px;width:auto}
+.logo-footer img{height: 120px;width:auto}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.75rem;flex-wrap:wrap}
+nav a{text-decoration:none;font-family:var(--font-display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.08em;padding:.25rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible,nav a[aria-current="page"]{border-bottom-color:var(--accent);outline:none}
+
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:1.1rem;padding:.8rem 1.75rem;text-decoration:none;border:2px solid var(--accent);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.page-head{padding-block:clamp(2.5rem,6vw,4.5rem) 1.5rem}
+.intro{font-size:1.25rem;color:var(--muted);max-width:44ch}
+
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+form .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+label{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:1rem}
+input,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--muted);padding:.7rem .85rem;width:100%;border-radius:0}
+textarea{min-height:160px;resize:vertical}
+.thanks{grid-column:1/-1;border-left:4px solid var(--accent);background:var(--surface);padding:1rem 1.25rem;margin:0}
+
+.photo{margin-block:clamp(2.5rem,6vw,4rem)}
+.img-ph{aspect-ratio:21/9;max-width:100%;background:linear-gradient(135deg,var(--surface),var(--line));display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line)}
+
+footer{background:var(--band);color:var(--band-ink);padding-block:3rem 2rem}
+.foot-grid{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2rem 3rem}
+.foot-grid>*{min-width:0}
+footer .logo-slot{border-color:#8d9296;color:#8d9296}
+footer h3{color:#9fa4a8}
+footer p{margin:0 0 .5rem;color:#d4d2cb;font-size:1rem;overflow-wrap:anywhere}
+.legal{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #353c40;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.9rem;color:#9fa4a8}
+
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){
+  form{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  nav ul{gap:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <!-- LOGO: replace the whole <div class="logo-slot"> with <a href="#top"><img src="your-logo.png" alt="Your company name" height="52"></a> -->
+    <!--<div class="logo-slot" id="top"><a href="index.html"><img src="LOGO_PICTURES/bbci_logo_blkbg.png" ALT = "BBCI Company Logo" height="0"></a></div>-->
+    <div class="logo-slot" id="top">
+    <a href="index.html">
+    <img src="LOGO_PICTURES/bbci_logo_blkbg.webp" alt="BBCI Company Logo" height="60">
+    </a>  
+    </div>
+    <!-- <div class="logo-slot"> <a href="index2.html"><img src="bbci_logo_blkbg"  height="0"></a> -->
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="narrow">
+      <div class="page-head">
+        <span class="eyebrow"></span>
+        <h2>Contact Us</h2>
+        <p class="intro"><h1>For Inquiries or Questions</h1></p>
+          <p><h3>Please use the form below</h3></p>
+      </div>
+
+      <!--
+        FORM: this file only shows the form. To receive messages, point "action" at your own form
+        service or server (for example, the endpoint your web host or form provider gives you)
+        and remove the preventDefault demo script at the bottom of the page.
+      -->
+      <form id="contact-form" action="#" method="post">
+        <div class="field">
+          <label for="first-name">First name</label>
+          <input id="first-name" name="first_name" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="last-name">Last name</label>
+          <input id="last-name" name="last_name" type="text" autocomplete="family-name" required>
+        </div>
+        <div class="field full">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field full">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text">
+        </div>
+        <div class="field full">
+          <label for="message">Leave us a message...</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <div class="full"><button class="btn" type="submit">Submit</button></div>
+        <p class="thanks" id="thanks" role="status" hidden>Thanks, [Name]! Your message has been sent, and we'll be in touch soon.</p>
+      </form>
+    </div>
+
+    <div class="photo">
+      <div class="img-ph" role="img" aria-label="Image placeholder">..</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <!-- LOGO: replace this slot with your logo image too -->
+      <div class="logo-footer"><a href="index.html">
+      <img src="LOGO_PICTURES/bbci_logo_blkbg.webp" alt="BBCI Company Logo" height="60">
+      </a>
+      </div>
+      <div>
+        <h3>Head office</h3>
+        <p>BIGBOSS Cement Plant,
+        National Road, Brgy. Mancatian,
+        Porac Pampanga 2008 Philippines</p>
+        <ul></ul>
+        <p>Email:</p>
+        <p>Info@bigbosscement.com</p>
+      </div>
+      <div>
+        <h3>For Inquiries</h3>
+        <p>For any inquiries, questions or commendations sales@bigbosscement.com</p>
+      </div>
+      <div>
+        <h3></h3>
+        <a class="btn" href="contact.html">Contact Us</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 by Big Boss Cement Inc, All rights reserved.</span>
+      <a href="index.html">Go up</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Demo only: shows the thank-you note without sending anything. Delete this script once the form has a real action.
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('thanks').hidden = false;
+  });
+</script>
+</body>
+</html>
