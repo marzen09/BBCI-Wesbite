@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | Big Boss Cement Inc.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: same top bar as the home page, then a single centered column: title, intro, wide banner, two statements, badge, contact details, CTA, slim footer */
+:root{
+  --bg:#f3f2ee;
+  --surface:#e6e4dd;
+  --ink:#1f2326;
+  --muted:#5b6166;
+  --band:#23292d;
+  --band-ink:#eceae4;
+  --accent:#0f7d78;
+  --accent-ink:#ffffff;
+  --line:#cfccc3;
+  --font-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#16191b;--surface:#1f2427;--ink:#eceae4;--muted:#a3a8ac;
+    --band:#0e1112;--band-ink:#eceae4;--accent:#3cb8b1;--accent-ink:#0e1112;--line:#2f363a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.6}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.narrow{max-width:760px;margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.05;margin:0 0 .5em;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(2.8rem,8vw,5rem);text-transform:uppercase}
+h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+h3{font-size:1.15rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+p{margin:0 0 1em}
+.eyebrow{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;color:var(--accent);margin-bottom:.75rem;display:block}
+
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:100px;flex-wrap:wrap;padding-block:.5rem}
+.logo-slot{display:flex;align-items:center;justify-content:center;width:120px;height:70px;border:1.5px  var(--muted);color:var(--muted);font-size:.78rem;text-align:center;line-height:1.2;text-transform:uppercase;letter-spacing:.08em}
+.logo-slot img{height:90px;width:auto}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.75rem;flex-wrap:wrap}
+nav a{text-decoration:none;font-family:var(--font-display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.08em;padding:.25rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible,nav a[aria-current="page"]{border-bottom-color:var(--accent);outline:none}
+
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:1.1rem;padding:.8rem 1.75rem;text-decoration:none;border:2px solid var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.page-head{padding-block:clamp(2.5rem,6vw,4.5rem) 1.5rem}
+.intro{font-size:1.35rem;line-height:1.5;color:var(--muted);max-width:44ch}
+.banner{margin-block:2rem 0}
+.img-ph{aspect-ratio:21/9;max-width:100%;background:linear-gradient(135deg,var(--surface),var(--line));display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line)}
+
+.statement{padding-block:clamp(2.5rem,6vw,4rem);border-bottom:1px solid var(--line)}
+.statement:first-of-type{margin-top:clamp(2rem,5vw,3.5rem);border-top:1px solid var(--line)}
+
+.badge{display:flex;align-items:center;gap:1.25rem;padding-block:clamp(2rem,5vw,3rem);flex-wrap:wrap}
+.badge .logo-slot{width:80px;height:80px;flex:none}
+.badge a{font-family:var(--font-display);font-size:1.4rem;text-transform:uppercase;letter-spacing:.06em}
+
+.contact{background:var(--surface);padding-block:clamp(2.5rem,6vw,4rem)}
+.contact dl{margin:0;display:grid;gap:1.5rem}
+.contact dt{font-family:var(--font-display);font-size:1.05rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.25rem}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.cta{margin-top:2rem}
+
+footer{background:var(--band);color:#d4d2cb;padding-block:1.5rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.95rem}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <!-- LOGO: replace the whole <div class="logo-slot"> with <a href="#top"><img src="your-logo.png" alt="Your company name" height="52"></a> -->
+    <!--<div class="logo-slot" id="top"><a href="index.html"><img src="LOGO_PICTURES/bbci_logo_blkbg.png" ALT = "BBCI Company Logo" height="0"></a></div>-->
+    <div class="logo-slot" id="top">
+  <a href="index.html">
+    <img src="LOGO_PICTURES/bbci_logo_blkbg.webp" alt="BBCI Company Logo" height="60">
+  </a>  
+    </div>
+    <!-- <div class="logo-slot"> <a href="index2.html"><img src="bbci_logo_blkbg"  height="0"></a> -->
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="narrow">
+      <div class="page-head">
+        <span class="eyebrow"></span>
+        <h1>About Us</h1>
+        <p class="intro">Historically, the cement industry has not kept in-step with the progress of technology. BBCI is bringing tomorrow's cement today</p>
+      </div>
+    </div>
+    <div class="banner">
+      <div class="img-ph" role="img" aria-label="Banner image placeholder"> <img src="LOGO_PICTURES/bbci_plant.webp" alt=""></div>
+    </div>
+
+    <div class="narrow">
+      <section class="statement" aria-labelledby="who-title">
+        <h2 id="who-title">Mission</h2>
+        <p>It is the mission of BIGBOSS Cement Inc. to use optimally, its research and development capability in order to sustain its initiative to innovate and provide cement products with exceptionally strong properties. BBCI’s proprietary formulations will always embark on preserving natural environment health. We task ourselves towards sustainable breakthroughs that is robust and revolutionary, in order to contribute to the efficient growth of the country’s industries as a whole, and in particular, the cement manufacturing industry.</p>
+      </section>
+
+      <section class="statement" aria-labelledby="commit-title">
+        <h2 id="commit-title">Vision</h2>
+        <p>We see BBCI as a globally respected Philippine corporation producing cement products with the highest level of structural strength, leveraged from innovative scientific formulation that is compliant to international quality standards. We see BBCI conducting its business consistent with excellent ethical standards.</p>
+      </section>
+
+      <div class="badge">
+        <!-- LOGO: small mark or badge goes here -->
+        <div class="logo-slot" aria-label="Badge or mark placeholder">BIGBOSS CEMENT</div>
+        <a href="index.html">100% Filipino Owned</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="narrow">
+        <h2 id="contact-title"></h2>
+        <dl>
+          <div>
+            <dt><h3>Head office</h3></dt>
+            <dd>BIGBOSS Cement Plant,<br>National Road, Brgy. Mancatian, Porac Pampanga 2008 Philippines</dd>
+          </div>
+          <div>
+            <dt><h3>Email</h3></dt>
+            <dd>Info@bigbosscement.com</dd>
+          </div>
+          <div>
+            <dt><h3>Inquiries</h3></dt>
+            <dd>For any inquiries, questions or commendations sales@bigbosscement.com</dd>
+          </div>
+        </dl>
+        <div class="cta"><a class="btn" href="contact.html">Contact Us</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 by Big Boss Cement Inc, All rights reserved.</span>
+    <a href="about-us.html">Go up</a>
+  </div>
+</footer>
+
+</body>
+</html>
